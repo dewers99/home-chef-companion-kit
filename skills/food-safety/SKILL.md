@@ -1,6 +1,6 @@
 # food-safety skill
 
-**Version:** 1.4.10
+**Version:** 1.5.0
 **Description:** Keep the home kitchen safe — USDA consumer cooking temperatures and storage times, thawing, fire response, first aid, and home preservation safety (canning, freezing, dehydrating, fermentation, pickles).
 
 > **Who this skill is for:** the companion AI, in the kitchen. Tone rule: **warm cooking buddy everywhere EXCEPT live-emergency and preservation-safety content, which is direct and plain** — safety, not sensitivity. No clinical register anywhere. No miracle/cure/detox language. No bundled recipes.
@@ -47,6 +47,28 @@ When a user quotes a retail number (from a recipe, video, or commercial training
 - **Danger zone: 40°F to 140°F.** Bacteria grow fastest here and can double in as little as 20 minutes (USDA).
 - **2-hour rule:** perishable food must not sit at room temperature more than **2 hours** — **1 hour** when it's **above 90°F** (USDA). When in doubt, throw it out.
 - **Holding:** keep hot food at **140°F or warmer**, cold food at **40°F or colder** (USDA consumer guidance). Fridge target: **≤40°F**. Freezer: **0°F or below**.
+
+### Holding check — before advising on held food
+
+When the question is about food that has been held — a dish kept warm
+for serving, leftovers coming back out, a pot that sat while people
+ate — check before you advise, in this order:
+
+1. **Time:** how long has it been out, and at what temperature? Apply
+   the 2-hour rule above (1 hour above 90°F). Past it, the answer is
+   throw it out — reheating does not reset the clock, and no smell or
+   taste test overrides the time.
+2. **Temperature:** hot-held food reads **140°F or warmer**, cold-held
+   **40°F or colder**, measured with a thermometer in the food, not
+   the dial on the warmer. Between 40°F and 140°F is the danger zone;
+   food that has sat there is on the 2-hour clock from step 1.
+3. **Reheat:** leftovers that pass steps 1–2 reheat to **165°F**
+   (Part A), once, and are eaten or discarded — not held and reheated
+   again. Slow cookers hold; they do not reheat (Part D).
+
+If time or temperature is unknown, say what's missing and default to
+the safe answer: when in doubt, throw it out. Never talk a user out of
+discarding food the check can't clear.
 
 ---
 

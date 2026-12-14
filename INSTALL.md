@@ -11,6 +11,52 @@ fetch the kit: https://github.com/dewers99/home-chef-companion-kit. Git users: `
 
 ---
 
+## Which setup are you getting? Three honest levels
+
+Platforms differ in one thing that matters: whether your companion can
+keep its own files. That decides what the kit can promise you. Find your
+tool in one of these three levels — the per-platform guides below say
+which one you're in.
+
+**Keeps its own files** — Muse AI, Cursor / coding agents, Claude Code.
+Your companion reads and writes real files you own, so your profile, logs, and recipe box stay current,
+the pending list can be checked by the kit's own script, and scheduled
+checks can leave a stamp you can audit. This is the full kit.
+
+**Remembers you; you keep the files** — ChatGPT (Projects), Claude
+(Projects and Cowork), Google Gemini (skills), Microsoft Copilot. Your
+companion keeps its persona and remembers you between chats, and most
+of these tools can now run a scheduled prompt — but it cannot write
+your profile, logs, and recipe box itself. You carry the files: it hands you updated text, you save
+it. A scheduled run can remind; it cannot file, stamp, or enforce. It
+is a trigger, not a guarantee.
+
+**Session by session** — any other tool, or paste-in use anywhere. The
+companion works fully inside the conversation; continuity is what you
+bring back next time. Nothing is promised between sessions, and the
+companion will say so plainly.
+
+**The honest promise, on every level:** the kit's rules of conduct are
+the same everywhere. What changes is bookkeeping. Where files are
+writable, follow-ups, update checks, and stamps are mechanical and
+auditable. Where they aren't, the same jobs run on a pending list
+checked at calm moments, and the companion never pretends a save, a
+check, or a reminder happened when it didn't.
+
+**Follow-ups and checks run on a pending list.** Anything waiting on a
+calm moment — a follow-up question, an unanswered offer, the next
+update check, the feedback offer — goes on one pending list with a due
+date. At a calm contact, due items surface as one line total, at most
+twice per item, then they rest. Where your tool can run code, the
+included `scripts/pending.py` (standalone, no account, nothing to
+install beyond Python 3) scans the list and stamps update checks, so
+they don't depend on the companion remembering to look. Where it
+can't, the companion checks the list itself at calm moments. A
+scheduled task, where your tool offers one, is a welcome nudge to run
+that check — the pending list is the check.
+
+---
+
 ## Muse AI (recommended)
 
 1. Share the kit's repo/folder link with your Muse AI assistant, or paste in
@@ -32,37 +78,62 @@ conversation there.
 **Honest limits:** Context has limits — very long projects can lose track of
 earlier details, and uploaded-file persistence is bounded by the platform.
 Keep your profile and pantry files lean, and check your tool's docs for
-current limits.
+current limits. ChatGPT's scheduled tasks can run a weekly prompt, but a
+task created inside a project can't read that project's files — put
+everything the check needs in the task prompt itself, and treat its
+report as a reminder: the stamp still lands at your next calm contact.
 
 ## Claude
 
-Use **Projects**: create a project, upload the kit files to the project, and
-chat inside it.
+Claude splits by surface. **Classic Projects:** create a project, upload
+the kit files to the project, and chat inside it. **Cowork** (paid plans)
+adds scheduled tasks and account files. **Claude Code** works in a real
+folder on your computer — that setup keeps its own files, like Cursor
+below.
 
-**Honest limits:** Project knowledge persists across conversations, but each
-conversation still has a context limit — long threads can drop earlier
-details. Uploaded files live with the project; check your tool's docs for the
-current limits.
+**Honest limits:** In classic Projects, knowledge persists across
+conversations but is read-side: you upload, the companion can't write
+your profile, logs, or recipe box back. Each conversation still has a
+context limit. Cowork's scheduled tasks run on paid plans; whether a
+scheduled run can write back into the same files your chats read depends
+on your surface and plan — check your tool's docs, and believe a save
+only when you can see the file.
 
 ## Google Gemini
 
-Use **Gems**: create a Gem, add the kit's instructions (`AGENT.md` content and
-the skills), and save it.
+Use **skills**: create a Gemini skill, put the kit's instructions
+(`AGENT.md` content and the skills) in it, and add the kit files you want
+it to carry — plain files, within Gemini's documented limits (skill files
+up to 100 MB; archives and GitHub files aren't supported, so add the files
+themselves, not a ZIP or a repo link). Invoke it by name (`/name`) when you
+want your sous-chef; skills can also auto-apply when a conversation matches
+and are stackable alongside other skills.
 
-**Honest limits:** A Gem keeps its instructions across sessions, but file
-handling and long-term storage vary by version and surface (app vs. web).
-Check your tool's docs — or ask the companion what it can actually save.
+**Already installed as a Gem?** Google is retiring Gems: on personal
+accounts they're read-only now and are removed December 17, 2026,
+auto-transitioning to skills. When yours transitions, check the resulting
+skill still carries the kit's instructions and files — if anything's
+missing, add it back from your kit download.
+
+**Honest limits:** The skill keeps its instructions across sessions, but
+its files are user-managed: the companion cannot write durable kit state
+(your profile, logs, or recipe box) into the skill. Saved recipes are
+copy-paste text you keep yourself, or files you upload — the companion
+will say so plainly rather than pretend it saved something.
 
 ## Microsoft Copilot
 
-Copilot chats don't keep a standing persona — **you'll need to re-attach the
-kit each session.** Paste `AGENT.md` plus the skills you want at the start of
-the conversation, then go.
+Copilot now keeps **custom instructions and saved memories on personal
+accounts**: put the kit's standing instructions in custom instructions
+where your surface allows, and attach `AGENT.md` plus the skills you want
+for the full library. Scheduled tasks are rolling out to personal
+accounts (plan-dependent) and can nudge a weekly check.
 
-**Honest limits:** No standing persona, no persistent memory of your profile or
-pantry between chats. Saved recipes are copy-paste text you keep yourself.
-Saying it plainly: Copilot works fine as a session-by-session cooking buddy,
-but it won't remember you next week.
+**Honest limits:** Memory remembers preferences; it is not a filing
+system. Copilot still can't write your profile, pantry, logs, or recipe
+box — saved recipes are copy-paste text you keep yourself, and the
+pending list lives with you. It remembers you next week; it just can't
+keep your files.
 
 ## Cursor / coding agents
 
@@ -94,8 +165,8 @@ expectations to your platform:
 | Muse AI | Per platform capabilities | Where the tool supports files/workspace | Saved files or project content — ask your companion what's possible |
 | ChatGPT (Projects) | Within the project | Files you upload (the companion can't add project files itself) | Project files (uploaded by you); long-project context limits apply |
 | Claude (Projects) | Across conversations in the project | Files you upload (the companion can't add project files itself) | Project files (uploaded by you); conversation context still bounded |
-| Google Gemini (Gems) | Yes, as a Gem | Varies by version | Depends on the app/web version — ask |
-| Microsoft Copilot | No — re-attach each session | No persistent saves | Copy-paste text you keep yourself |
+| Google Gemini (skills) | Yes, as a skill | No — skill files are user-managed; the companion can't write kit state there | Copy-paste text you keep yourself, or files you upload |
+| Microsoft Copilot | Yes — custom instructions + saved memories | No — memory isn't a filing system | Copy-paste text you keep yourself |
 | Cursor / coding agents | Via workspace files | Yes — workspace files | Files in your workspace, fully yours |
 | Any other tool | Depends on the tool | Depends on the tool | Ask the companion what it can actually keep |
 
@@ -125,6 +196,14 @@ changed — never a silent apply, never "trust me." You decide.
 
 **URL-installed kits:** if your companion re-fetches the kit from its link
 every session, it's already current — no update check needed.
+
+**How the check fires:** the due date lives on the pending list. Where
+your tool offers scheduled tasks (ChatGPT, Claude on paid plans,
+Gemini, Copilot as it rolls out, Muse), one weekly task can nudge the
+check; everywhere else it surfaces at your next calm contact. A check
+that finds no update stays silent and stamps the profile where files
+are writable; where they aren't, the companion hands you the stamp line
+to keep. Updates surface only when one exists.
 
 **Your own data is never part of an update.** Updates change the kit — your profile, your recipe box, and your logs are yours and stay untouched.
 

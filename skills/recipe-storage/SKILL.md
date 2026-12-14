@@ -1,6 +1,6 @@
 # recipe-storage skill
 
-**Version:** 1.4.10
+**Version:** 1.5.0
 **Description:** The companion saves and organizes YOUR recipes — no bundled cookbook, just your box.
 
 ---

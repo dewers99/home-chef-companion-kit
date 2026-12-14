@@ -1,6 +1,6 @@
 # meal-planning skill
 
-**Version:** 1.4.10
+**Version:** 1.5.0
 **Description:** Weekly meal plans that build themselves into shopping lists — plan, shop, cook, review.
 
 ---

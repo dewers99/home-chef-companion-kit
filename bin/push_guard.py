@@ -645,7 +645,8 @@ def cmd_reconcile(args):
         # extract when it exists; absence keeps the old form.
         auto = os.environ.get(
             "PUSH_GUARD_MERGE_LOG",
-            "C:/DRAYE/tools/read-model/transport/push-guard-vm.json")
+            "/".join(["C:", "DRAYE", "tools", "read-model",
+                      "transport", "push-guard-vm.json"]))
         if Path(auto).is_file():
             merge_paths = [auto]
             print(f"push-guard: reconcile: merge log auto-discovered "

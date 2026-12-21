@@ -78,6 +78,15 @@ time — you don't have to wait for the offer.
 
 [Give your feedback here — anonymous, takes about 2 minutes.](https://tally.so/r/0QXMbQ)
 
+## More companion kits
+
+This kit is one of a family of DRAYE Solutions companion kits —
+portable text-file kits you install into the AI tool of your choice:
+
+- [DBT/CBT Skills Companion Kit](https://github.com/dewers99/dbt-cbt-companion-kit) — practice DBT and CBT skills between therapy sessions.
+- [Home Teaching Companion Kit](https://github.com/dewers99/home-teaching-companion-kit) — a teaching partner for homeschool parents.
+- [Keepsake Companion Kit](https://github.com/dewers99/keepsake-companion-kit) — a keeper for your life journal, memories, and anniversaries.
+
 ---
 
 **License:** see LICENSE

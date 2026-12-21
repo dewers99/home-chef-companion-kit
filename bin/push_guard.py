@@ -60,6 +60,19 @@ Verbs:
              when present (PUSH_GUARD_MERGE_LOG overrides the path),
              so a bare reconcile never re-flags VM-adjudicated
              landings (w-3065).
+  record-landing
+             adjudication record for a landing that never met a
+             clone push (ticket push-guard-live-route-self-check,
+             w-3098): git-database API banks, daily-reflection
+             filings, and store-mutation API banks land commits
+             with no declare/self-check record, so reconcile flags
+             them. Run in the standing clone after the landing:
+             fetch origin, prove every named SHA an ancestor of
+             origin/main, append one adjudication event carrying
+             --route and --reason. Idempotent — an already
+             adjudicated SHA is named and not re-recorded. An
+             unproven or unresolvable SHA refuses exit 2, writing
+             nothing; never a blanket clear.
   adjudicate-findings
              census the log's reconcile-finding rows deduped by
              landing SHA and disposition each unique SHA by proof:
@@ -695,6 +708,88 @@ def cmd_reconcile(args):
     return 0
 
 
+# ---------------------------------------------------------- record-landing
+
+def cmd_record_landing(args):
+    """Adjudication record for a non-clone-push landing (w-3098).
+
+    Routes that land without a guarded clone push — git-database
+    API banks, daily-reflection filings, store-mutation API banks —
+    carry no declare/self-check record, so reconcile names them
+    unadjudicated forever. This verb is their adjudication act,
+    run in the standing clone whose log reconcile reads (the VM
+    log transports to the laptop): fetch origin, prove every named
+    SHA an ancestor of origin/main, append one adjudication event
+    with the route and reason. Already-adjudicated SHAs are named
+    and skipped (idempotent); any unproven SHA refuses the whole
+    act exit 2, writing nothing — proof per row, never bulk."""
+    cwd = Path.cwd()
+    route = (args.route or "").strip()
+    reason = (args.reason or "").strip()
+    if not route or not reason:
+        print("push-guard: record-landing: --route and --reason are "
+              "both required (the landing route and why it carries "
+              "no clone-push adjudication); refusing, nothing "
+              "written", file=sys.stderr)
+        return 2
+    r = git("fetch", "origin", cwd=cwd)
+    if r.returncode != 0:
+        print(f"push-guard: record-landing: git fetch origin "
+              f"failed: {r.stderr.strip()[:300]}", file=sys.stderr)
+        return 2
+    origin = git("rev-parse", "origin/main", cwd=cwd)
+    if origin.returncode != 0:
+        print("push-guard: record-landing: origin/main does not "
+              "resolve in this clone; nothing recorded",
+              file=sys.stderr)
+        return 2
+    origin_sha = origin.stdout.strip()
+    d = state_dir(cwd)
+    events = []
+    log_path = d / "push-guard.log"
+    if log_path.is_file():
+        for ln in log_path.read_text(encoding="utf-8").splitlines():
+            try:
+                events.append(json.loads(ln))
+            except ValueError:
+                continue
+    already = _adjudicated_shas(events)
+    fresh, seen = [], []
+    for sha in args.sha:
+        full = git("rev-parse", "--verify", f"{sha}^{{commit}}",
+                   cwd=cwd)
+        if full.returncode != 0:
+            print(f"push-guard: record-landing: REFUSED {sha} does "
+                  f"not resolve to a commit in this clone; nothing "
+                  f"written", file=sys.stderr)
+            return 2
+        full = full.stdout.strip()
+        if git("merge-base", "--is-ancestor", full, origin_sha,
+               cwd=cwd).returncode != 0:
+            print(f"push-guard: record-landing: REFUSED {full[:12]} "
+                  f"is not an ancestor of origin/main "
+                  f"{origin_sha[:12]} — not a proven landing; "
+                  f"nothing written", file=sys.stderr)
+            return 2
+        (seen if full in already else fresh).append(full)
+    for sha in seen:
+        print(f"push-guard: record-landing: {sha[:12]} already "
+              f"adjudicated; not re-recorded")
+    if fresh:
+        top = git("rev-parse", "--show-toplevel",
+                  cwd=cwd).stdout.strip()
+        log_event(cwd, {"kind": "adjudication", "ref": MAIN_REF,
+                        "verdict": "pass", "shas": fresh,
+                        "route": route, "reason": reason,
+                        "checkout": top})
+        for sha in fresh:
+            print(f"push-guard: record-landing: {sha[:12]} "
+                  f"recorded via route {route}")
+    print(f"push-guard: record-landing: {len(fresh)} recorded, "
+          f"{len(seen)} already adjudicated (route {route})")
+    return 0
+
+
 # ------------------------------------------------------- adjudicate-findings
 
 def cmd_adjudicate_findings(args):
@@ -842,6 +937,19 @@ def main():
                           "Unreadable refuses, watermark untouched. "
                           "Absent, the standing transport extract "
                           "is auto-discovered when present.")
+    rl = sub.add_parser("record-landing",
+                        help="record adjudication for a landing "
+                             "that never met a clone push (API "
+                             "bank / reflection / store route), "
+                             "proven on origin/main")
+    rl.add_argument("--sha", action="append", required=True,
+                    help="landed commit SHA; repeatable")
+    rl.add_argument("--route", required=True,
+                    help="landing route (api-bank, "
+                         "daily-reflection, store-mutation, ...)")
+    rl.add_argument("--reason", required=True,
+                    help="why this landing carries no clone-push "
+                         "adjudication")
     adj = sub.add_parser("adjudicate-findings",
                          help="census reconcile-finding rows deduped "
                               "by SHA; --apply dispositions each by "
@@ -861,6 +969,7 @@ def main():
             "self-check": cmd_self_check,
             "worktree": cmd_worktree,
             "reconcile": cmd_reconcile,
+            "record-landing": cmd_record_landing,
             "adjudicate-findings": cmd_adjudicate_findings,
             "check-set": cmd_check_set}[args.verb](args)
 

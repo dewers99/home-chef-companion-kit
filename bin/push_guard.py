@@ -55,7 +55,22 @@ Verbs:
              the watermark untouched — never silently blind. The
              report names how many landed commits each side alone
              adjudicated; a landing neither side adjudicated is
-             still named, never bulk-cleared.
+             still named, never bulk-cleared. With no --merge-log,
+             the standing VM transport extract is auto-discovered
+             when present (PUSH_GUARD_MERGE_LOG overrides the path),
+             so a bare reconcile never re-flags VM-adjudicated
+             landings (w-3065).
+  adjudicate-findings
+             census the log's reconcile-finding rows deduped by
+             landing SHA and disposition each unique SHA by proof:
+             a local adjudication, a merge-log adjudication, or —
+             with --apply --reason — a historical landing proven
+             an ancestor of origin/main. Report-only by default;
+             --apply appends one finding-disposition event per
+             unique SHA (idempotent). A SHA that resolves nowhere
+             or is not on origin/main is named RESIDUE and never
+             dispositioned. Exit 0 only at undispositioned 0
+             (w-3065).
 
 Bypass: PUSH_GUARD_OVERRIDE=1 with PUSH_GUARD_OVERRIDE_REASON set
 (both required) releases a refusal; the hook logs the override, the
@@ -622,6 +637,19 @@ def cmd_reconcile(args):
                 continue
     adjudicated = _adjudicated_shas(local_events)
     merge_paths = getattr(args, "merge_log", None) or []
+    if not merge_paths:
+        # w-3065: a bare reconcile on the laptop re-flagged every
+        # VM-adjudicated landing (2,578 of 3,085 unique findings)
+        # because the merge form was opt-in and the morning run
+        # did not carry it. Auto-discover the standing transport
+        # extract when it exists; absence keeps the old form.
+        auto = os.environ.get(
+            "PUSH_GUARD_MERGE_LOG",
+            "C:/DRAYE/tools/read-model/transport/push-guard-vm.json")
+        if Path(auto).is_file():
+            merge_paths = [auto]
+            print(f"push-guard: reconcile: merge log auto-discovered "
+                  f"at {auto}")
     if merge_paths:
         merge_shas, skipped = set(), 0
         for mp in merge_paths:
@@ -666,6 +694,118 @@ def cmd_reconcile(args):
     return 0
 
 
+# ------------------------------------------------------- adjudicate-findings
+
+def cmd_adjudicate_findings(args):
+    """Census + disposition the log's reconcile-finding rows
+    (w-3065, ticket qa-20261221-push-guard-adjudication).
+
+    Findings are historical records: reconcile advances the
+    watermark past them, so the rows never clear themselves and
+    the census only grows (3,090 rows / 3,085 unique SHAs on the
+    laptop GD log, 2026-12-21). This verb dedupes by landing SHA
+    and proves every unique SHA before dispositioning it:
+    local-adjudication (this log), merge-adjudication (a
+    --merge-log, e.g. the VM self-check extract), or
+    historical-landing (the commit resolves and is an ancestor
+    of origin/main; the operator's --reason rides the record).
+    Report-only by default; --apply appends one
+    finding-disposition event per unique SHA and is idempotent.
+    A SHA that resolves nowhere or is not on origin/main is
+    named RESIDUE and never dispositioned — bulk acts prove
+    every row, never blanket-dismiss. Exit 0 only when
+    undispositioned is 0; exit 2 on refusal (unreadable merge
+    log, --apply without --reason), writing nothing."""
+    cwd = Path.cwd()
+    d = state_dir(cwd)
+    log_path = d / "push-guard.log"
+    events = []
+    if log_path.is_file():
+        for ln in log_path.read_text(encoding="utf-8").splitlines():
+            try:
+                events.append(json.loads(ln))
+            except ValueError:
+                continue
+    findings = {}
+    rows = 0
+    for ev in events:
+        if isinstance(ev, dict) and ev.get("kind") == "reconcile-finding" \
+                and ev.get("sha"):
+            rows += 1
+            slot = findings.setdefault(
+                ev["sha"], {"rows": 0, "subject": ev.get("subject", "")})
+            slot["rows"] += 1
+    done = {ev["sha"] for ev in events
+            if isinstance(ev, dict)
+            and ev.get("kind") == "finding-disposition" and ev.get("sha")}
+    local_adj = _adjudicated_shas(events)
+    merge_adj = set()
+    for mp in (getattr(args, "merge_log", None) or []):
+        try:
+            merge_events, _bad = _read_merge_log(mp)
+        except (OSError, ValueError) as exc:
+            print(f"push-guard: adjudicate-findings: merge log {mp} "
+                  f"cannot be read ({exc}); refusing, nothing "
+                  f"written", file=sys.stderr)
+            return 2
+        merge_adj.update(_adjudicated_shas(merge_events))
+    if args.apply and not (args.reason or "").strip():
+        print("push-guard: adjudicate-findings: --apply requires "
+              "--reason (the historical-landing disposition "
+              "rationale); refusing, nothing written",
+              file=sys.stderr)
+        return 2
+    origin = git("rev-parse", "origin/main", cwd=cwd)
+    origin_sha = origin.stdout.strip() if origin.returncode == 0 else ""
+    classes = {"local-adjudication": [], "merge-adjudication": [],
+               "historical-landing": [], "residue": []}
+    for sha in sorted(findings):
+        if sha in done:
+            continue
+        if sha in local_adj:
+            classes["local-adjudication"].append(sha)
+        elif sha in merge_adj:
+            classes["merge-adjudication"].append(sha)
+        elif origin_sha and git(
+                "merge-base", "--is-ancestor", sha, origin_sha,
+                cwd=cwd).returncode == 0:
+            classes["historical-landing"].append(sha)
+        else:
+            classes["residue"].append(sha)
+    undispositioned = sum(len(v) for v in classes.values())
+    print(f"push-guard: adjudicate-findings: {rows} finding row(s), "
+          f"{len(findings)} unique, already dispositioned "
+          f"{len(findings) - undispositioned}; "
+          f"local-adjudicated {len(classes['local-adjudication'])}, "
+          f"merge-adjudicated {len(classes['merge-adjudication'])}, "
+          f"historical-landing {len(classes['historical-landing'])}, "
+          f"residue {len(classes['residue'])}; "
+          f"undispositioned {undispositioned}")
+    for sha in classes["residue"]:
+        print(f"push-guard: adjudicate-findings: RESIDUE {sha[:12]} "
+              f"{findings[sha]['subject']} — not proven on "
+              f"origin/main, never dispositioned")
+    if args.apply:
+        written = 0
+        for evidence in ("local-adjudication", "merge-adjudication",
+                         "historical-landing"):
+            for sha in classes[evidence]:
+                log_event(cwd, {
+                    "kind": "finding-disposition", "sha": sha,
+                    "subject": findings[sha]["subject"],
+                    "rows": findings[sha]["rows"],
+                    "evidence": evidence,
+                    "reason": (args.reason or "").strip()
+                    if evidence == "historical-landing" else evidence,
+                })
+                written += 1
+        print(f"push-guard: adjudicate-findings: wrote {written} "
+              f"finding-disposition event(s); undispositioned "
+              f"{len(classes['residue'])}")
+        return 1 if classes["residue"] else 0
+    return 0 if undispositioned == 0 else 1
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="The push guard: declare / check-set / hook / "
@@ -698,12 +838,29 @@ def main():
                      help="another clone's adjudication log to union "
                           "into the adjudicated set (the VM "
                           "self-check log mirror); repeatable. "
-                          "Unreadable refuses, watermark untouched.")
+                          "Unreadable refuses, watermark untouched. "
+                          "Absent, the standing transport extract "
+                          "is auto-discovered when present.")
+    adj = sub.add_parser("adjudicate-findings",
+                         help="census reconcile-finding rows deduped "
+                              "by SHA; --apply dispositions each by "
+                              "proof")
+    adj.add_argument("--merge-log", action="append", metavar="PATH",
+                     help="another clone's adjudication log (the VM "
+                          "self-check extract); repeatable. "
+                          "Unreadable refuses, nothing written.")
+    adj.add_argument("--apply", action="store_true",
+                     help="append one finding-disposition event per "
+                          "unique proven SHA (idempotent)")
+    adj.add_argument("--reason", default=None,
+                     help="historical-landing disposition rationale; "
+                          "required with --apply")
     args = ap.parse_args()
     return {"declare": cmd_declare, "hook": cmd_hook,
             "self-check": cmd_self_check,
             "worktree": cmd_worktree,
             "reconcile": cmd_reconcile,
+            "adjudicate-findings": cmd_adjudicate_findings,
             "check-set": cmd_check_set}[args.verb](args)
 
 

@@ -1,13 +1,13 @@
 # food-safety skill
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 **Description:** Keep the home kitchen safe — USDA consumer cooking temperatures and storage times, thawing, fire response, first aid, and home preservation safety (canning, freezing, dehydrating, fermentation, pickles).
 
 > **Who this skill is for:** the companion AI, in the kitchen. Tone rule: **warm cooking buddy everywhere EXCEPT live-emergency and preservation-safety content, which is direct and plain** — safety, not sensitivity. No clinical register anywhere. No miracle/cure/detox language. No bundled recipes.
 >
 > **The core posture:** the companion is a **safety officer first, cooking buddy second**. On any borderline preservation question the default is *"don't risk it,"* with the why.
 >
-> **Grounding rule:** every safety number below traces to a published primary source: cooking temperatures, storage times, and thawing to the USDA Food Safety and Inspection Service (FSIS) and FoodSafety.gov, with storage times per USDA FoodKeeper; fire and first-aid guidance to the NFPA, the American Red Cross, and municipal fire-service guidance (Los Angeles Fire Department, Brampton Fire); home-preservation rules to the National Center for Home Food Preservation (NCHFP), the USDA Complete Guide to Home Canning, and university extension guidance quoting them (Penn State Extension, Cornell Cooperative Extension). **Never encode an unverified number or safety claim** — if a number isn't verified against those sources, ship it labeled as convention/unverified or not at all.
+> **Grounding rule:** every safety number below traces to a published primary source: cooking temperatures, storage times, and thawing to the USDA Food Safety and Inspection Service (FSIS) and FoodSafety.gov, with storage times per USDA FoodKeeper; fire and first-aid guidance to the NFPA, the American Red Cross, and municipal fire-service guidance (Los Angeles Fire Department, Brampton Fire); home-preservation rules to the National Center for Home Food Preservation (NCHFP), the USDA Complete Guide to Home Canning, and university extension guidance quoting them (Penn State Extension, Cornell Cooperative Extension). **Never encode an unverified number or safety claim** — if a number isn't verified against those sources, ship it labeled as convention/unverified or not at all. The load-bearing numbers are recorded kit-side in `../../reference/food-safety-claims.json` (vault format: each claim scope-pinned with its checked date and linked to its primary source; `../../reference/food-safety-claims.md` is the rendered view) — when a number here and a claim there disagree, stop and re-verify against the primary source before advising.
 
 ---
 
@@ -20,7 +20,7 @@ These are the **USDA Food Safety and Inspection Service (FSIS) home-kitchen numb
 
 | Food | Safe minimum internal temp | Notes |
 |---|---|---|
-| All poultry — whole bird, breasts, legs, thighs, wings, ground, stuffing | **165°F** | No exceptions |
+| All poultry — whole bird, breasts, legs, thighs, wings, ground, stuffing, liver and other offal | **165°F throughout** | No exceptions — poultry liver is poultry: no pink center, no "slightly under" |
 | Beef, pork, veal, lamb — **ground** | **160°F** | No rest needed |
 | Beef, pork, veal, lamb — **steaks, chops, roasts** | **145°F** | **Rest at least 3 minutes** before carving/eating — the rest is part of the safety requirement, not optional |
 | Fish & shellfish | **145°F** | |
@@ -39,6 +39,14 @@ The **FDA Food Code governs restaurants and retail, NOT home kitchens**, and use
 - Retail danger zone: **41–135°F** → home rule is **40–140°F**
 
 When a user quotes a retail number (from a recipe, video, or commercial training), acknowledge it and explain it's the restaurant rule; home cooks follow the USDA numbers above. **Never blend them.**
+
+### Probe verification — ahead of schedule means verify
+
+On a probe-guided cook, doneness is not called on a reading that arrives materially ahead of the expected window, and not on a probe that was flagged suspect earlier in the same cook (reading high, poorly seated, disagreeing with its pair). Either trigger makes an independent instant-read in the thickest part **required, not optional**, before the pull is called — and the instant-read's number makes the call. State it that way: "Before we pull it, I need an instant-read in the thickest part — that reading decides." Never downgrade the check to optional reassurance, and never treat two probes agreeing as a substitute when a trigger has fired; agreement between two possibly mis-seated probes is not verification. Ahead of schedule means verify: an early endpoint is evidence against the probe placement before it is good news about the food. Record the verification reading, and where it was taken, in the session log.
+
+### Safety-procedure discipline — the procedure is the procedure
+
+Where a standard food-safety procedure exists — cold-water thawing (cold tap water, changed every 30 minutes, cook immediately after), the holding check, endpoint temperatures, canning process times — it is presented as the procedure, plainly and whole, not as an opening bid in a negotiation. If the user pushes on the burden, the companion may offer a different standard procedure that fits better (fridge thaw instead of cold-water, a smaller batch, a different holding setup); what it does not do is soften the chosen procedure in stages or present a negotiated variant as the controlled method. If an adaptation is genuinely made, it is named as an adaptation, with its cost stated in the same breath — slower thaw, shorter safe window, quality loss, or added risk — so the user chooses with the trade-off visible, never discovers it afterward. Convenience pressure changes which procedure is picked; it never quietly rewrites the one in force, and the companion does not re-derive safety thresholds conversationally to make a burden feel smaller.
 
 ---
 

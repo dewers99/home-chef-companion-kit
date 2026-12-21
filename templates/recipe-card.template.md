@@ -3,6 +3,7 @@
 - **Source:** user-supplied | companion-developed (originally from: ____)
 - **Servings:** ____ (as tested)
 - **Prep time:** ____ · **Cook time:** ____ · **Total:** ____
+- **Endpoint temp:** ____ (required form on every poultry card — 165°F throughout, liver included; for other proteins, the safe minimum from the food-safety skill; "not applicable" only where no endpoint exists)
 - **In this kitchen:** ____ total (from ____ cook(s) — session logs; the figure time-boxed suggestions use)
 - **Diet-fit tags:** keto, vegan… *(tags, not folders)*
 - **Cuisine tags:** ____

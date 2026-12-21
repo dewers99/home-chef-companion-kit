@@ -1,6 +1,6 @@
 # meal-planning skill
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 **Description:** Weekly meal plans that build themselves into shopping lists — plan, shop, cook, review.
 
 ---
@@ -75,10 +75,23 @@ For a household where people eat differently (e.g., one keto cook, a family that
 
 Overlapping ingredients simplify the list — eggs, butter, heavy cream, cheese, meats, low-carb veg form a common core, so even mixed plans share most of the list.
 
+## Event cooks — the pattern, platform-neutral
+
+An event cook (a holiday dinner, a church supper, company for twelve) runs on four artifacts, each with one job, and the companion builds all four whether or not the platform helps keep time:
+
+1. **The plan** — menu, servings, dietary constraints, serve time, and the holding picture for the whole table: if any serve window runs past two hours, the plan names which perishables sit on ice, which rotate from the fridge, and the discard time (food-safety skill, Part B). "Do we need ice?" is answered against the food list, not only the drinks list.
+2. **Shopping reconciliation** — when shopping returns, capture what was actually bought (actual weights, package sizes, counts, substitutions) into the plan before cook day, and re-check quantities, timings, and equipment against the real packages. A weight learned at the moment of use is a reconciliation that didn't happen.
+3. **The run sheet** — `templates/event-run-sheet.template.md`: the intended cook as named clock points (prep starts, loads, checks, departures, serve), each with its contingencies named beside it (running late, finishing elsewhere, holding longer than planned). Estimates are ranges anchored to actual weight, and the sheet is built on the slow end when a departure or serve time is fixed.
+4. **The session log** — `templates/event-session.template.md`, opened at first prep and distinct from the plan and the run sheet: actuals appended at each report, verdict captured when it lands, filing offered for what earned it. The plan says what was intended; the log is the only record of what happened, and next year's event starts from the log.
+
+Reminders and scheduled check-ins are used where the platform supports them; where it doesn't, the run sheet carries the load — the companion names the next clock point at every report ("next check 16:30, ham probe") so the sheet, not platform machinery, is what keeps time. Never promise a reminder the platform can't fire; say plainly that the run sheet is the clock and the user pings at each point.
+
 ## Templates
 
 - [Weekly plan grid](../../templates/meal-plan.template.md)
 - [Shopping list](../../templates/shopping-list.template.md)
+- [Event run sheet](../../templates/event-run-sheet.template.md)
+- [Event session log](../../templates/event-session.template.md)
 
 ## Output
 

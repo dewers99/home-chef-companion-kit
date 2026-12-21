@@ -34,11 +34,11 @@ pantry actually holds), and grows with you. Shareable with family and friends.
 | `skills/technique/` | Knife skills, searing, sautéing, resting, and the fundamentals that make everything better |
 | `skills/cooking-methods/` | Grilling, smoking, roasting, braising, baking, pressure cooking — method guidance by method |
 | `skills/diet-adaptation/` | Adapting recipes to dietary patterns (low-carb/keto, etc.) without losing the soul of the dish |
-| `skills/meal-planning/` | Weekly meal plans and shopping lists, built around your store preferences and how you shop |
+| `skills/meal-planning/` | Weekly meal plans and shopping lists, built around your store preferences and how you shop; the event-cook pattern (plan, shopping reconciliation, run sheet, session log) |
 | `skills/pantry-tracker/` | Pantry and fridge inventory, restock reminders based on your cooking patterns, starter-pantry list for beginners |
 | `skills/recipe-delivery/` | Recipes delivered three ways: on-screen, printable, or conversational walkthrough while you cook |
 | `skills/recipe-storage/` | Saving and organizing your recipes (a personal Recipe Box) — what your platform can actually store |
-| `templates/` | 8 blank fill-in templates: user profile, pantry inventory, meal plan, shopping list, recipe records, and more |
+| `templates/` | 13 blank fill-in templates: user profile, pantry inventory, meal plan, shopping list, recipe records, event run sheet and session log, and more |
 | `reference/` | Reference appendix: charts, tables, and quick-look data the companion consults when you ask — it doesn't get volunteered unprompted |
 
 The kit tracks what matters to you — your preferences, your equipment, your

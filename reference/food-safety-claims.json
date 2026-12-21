@@ -1,0 +1,592 @@
+{
+  "store": "food-safety-claims",
+  "version": 1,
+  "updated": "2026-12-14T21:52:19-05:00",
+  "evidence": [
+    {
+      "id": "ev-0001",
+      "class": "primary-source",
+      "title": "Safe Minimum Internal Temperature Chart for Cooking (reviewed 2024-11-21)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "cooking temperature claim"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.foodsafety.gov/print/pdf/node/10?id=foo-bar-baz"
+      },
+      "provenance": {
+        "publisher": "FoodSafety.gov",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.foodsafety.gov/print/pdf/node/10?id=foo-bar-baz"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "What are the USDA consumer safe minimum internal temperatures?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0002",
+      "class": "primary-source",
+      "title": "Food Safety Tips for the Holidays (danger zone, 2-hour rule, fridge/freezer setpoints)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "danger-zone and appliance-temperature claims"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.foodsafety.gov/blog/food-safety-tips-holidays"
+      },
+      "provenance": {
+        "publisher": "FoodSafety.gov",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.foodsafety.gov/blog/food-safety-tips-holidays"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "What is the danger zone and the 2-hour rule?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0003",
+      "class": "primary-source",
+      "title": "Cold Food Storage Chart",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "storage basket and freezer quality claims"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts"
+      },
+      "provenance": {
+        "publisher": "FoodSafety.gov",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "How long do foods keep refrigerated/frozen?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0004",
+      "class": "primary-source",
+      "title": "The Big Thaw \u2014 Safe Defrosting Methods for Consumers (FSIS)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "thawing and refreezing claims"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.govinfo.gov/content/pkg/GOVPUB-A110-PURL-gpo127393/pdf/GOVPUB-A110-PURL-gpo127393.pdf"
+      },
+      "provenance": {
+        "publisher": "USDA Food Safety and Inspection Service",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.govinfo.gov/content/pkg/GOVPUB-A110-PURL-gpo127393/pdf/GOVPUB-A110-PURL-gpo127393.pdf"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "What are the safe thawing methods?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0005",
+      "class": "primary-source",
+      "title": "Freezing and Food Safety (FSIS)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "freezing safety-vs-quality and refreezing claims"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://permanent.fdlp.gov/websites/fsisusdagov/www.fsis.usda.gov/wps/wcm/connect/cce745c9-0fc9-4ce6-a50c-84363e5b5a48/Freezing_and_Food_Safety.pdf-MOD=AJPERES.pdf"
+      },
+      "provenance": {
+        "publisher": "USDA Food Safety and Inspection Service",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://permanent.fdlp.gov/websites/fsisusdagov/www.fsis.usda.gov/wps/wcm/connect/cce745c9-0fc9-4ce6-a50c-84363e5b5a48/Freezing_and_Food_Safety.pdf-MOD=AJPERES.pdf"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "Is food at 0\u00b0F safe indefinitely?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0006",
+      "class": "primary-source",
+      "title": "Ensuring Safe Canned Foods (food acidity and processing methods)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "pH 4.6 canning-line claim"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/"
+      },
+      "provenance": {
+        "publisher": "National Center for Home Food Preservation",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "Which foods need pressure canning vs boiling-water?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0007",
+      "class": "primary-source",
+      "title": "Home-Canned Foods | Botulism (updated 2024-04-25)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "botulism claim"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.cdc.gov/botulism/prevention/home-canned-foods.html"
+      },
+      "provenance": {
+        "publisher": "CDC",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.cdc.gov/botulism/prevention/home-canned-foods.html"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "Can botulism toxin be tasted, and what causes most US outbreaks?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    },
+    {
+      "id": "ev-0008",
+      "class": "primary-source",
+      "title": "Game Day Food Safety Tips (holding temps, reheat, leftovers)",
+      "foundation": {
+        "kind": "ticket",
+        "ref": "home-chef-food-safety-claims",
+        "role": "holding-temperature claim"
+      },
+      "custody": {
+        "kind": "primary-source",
+        "locator": "https://www.foodsafety.gov/blog/game-day-food-safety-tips"
+      },
+      "provenance": {
+        "publisher": "FoodSafety.gov",
+        "captured_at": "2026-12-14T21:52:19-05:00",
+        "captured_by": "workshop",
+        "captured_from": "https://www.foodsafety.gov/blog/game-day-food-safety-tips"
+      },
+      "supersession": {
+        "supersedes": null,
+        "superseded_by": null
+      },
+      "pruning": {
+        "state": "live",
+        "review_date": "2027-06-14",
+        "question_answered": "At what temperatures is held food kept hot/cold?"
+      },
+      "history": [
+        {
+          "event": "deposited",
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop"
+        }
+      ],
+      "status": "current",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cl-0001",
+      "statement": "USDA consumer safe minimum internal temperatures: all poultry 165\u00b0F; ground beef/pork/veal/lamb 160\u00b0F; steaks/chops/roasts 145\u00b0F plus at least 3 minutes rest; fish 145\u00b0F; egg dishes 160\u00b0F; leftovers/casseroles reheated to 165\u00b0F; precooked ham reheated to 165\u00b0F (140\u00b0F only if packaged in a USDA-inspected plant)",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0001"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0001"
+          ],
+          "note": "initial claim; chart reviewed 2024-11-21, verified live 2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "cl-0002",
+      "statement": "The danger zone is 40\u00b0F to 140\u00b0F; perishable food must not sit at room temperature more than 2 hours, or 1 hour above 90\u00b0F",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0002",
+        "ev-0008"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0002",
+            "ev-0008"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0003",
+      "statement": "Keep hot food at 140\u00b0F or warmer and cold food at 40\u00b0F or colder; refrigerator set at 40\u00b0F or below, freezer at 0\u00b0F or below",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0008",
+        "ev-0002"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0008",
+            "ev-0002"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0004",
+      "statement": "Refrigerated at 40\u00b0F or below: raw poultry and ground meats keep 1-2 days; cooked leftovers/casseroles/soups/stews 3-4 days; raw eggs in shell 3-5 weeks",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0003"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0003"
+          ],
+          "note": "initial claim; verified basket only, condiment rows ship check-the-label"
+        }
+      ]
+    },
+    {
+      "id": "cl-0005",
+      "statement": "Safe thawing paths are refrigerator, cold water (leakproof bag, water changed every 30 minutes, cook immediately), microwave (cook immediately), and cooking from frozen; never thaw on the counter or in hot water",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0004"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0004"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0006",
+      "statement": "Food thawed in the refrigerator may be refrozen without cooking; food thawed by cold water or microwave must be cooked before refreezing; food left out over 2 hours (1 hour above 90\u00b0F) is discarded, never refrozen",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0004",
+        "ev-0005"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0004",
+            "ev-0005"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0007",
+      "statement": "Food stored constantly at 0\u00b0F or below remains safe indefinitely; only quality suffers, so freezer storage times are quality limits, not expiration dates, and freezing inactivates microbes rather than killing them",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0005",
+        "ev-0003"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0005",
+            "ev-0003"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0008",
+      "statement": "Acid foods at pH 4.6 or lower may be boiling-water canned; low-acid foods above pH 4.6 must be pressure canned (240-250\u00b0F at 10-15 PSIG) because botulinum spores survive boiling water",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0006",
+        "ev-0007"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0006",
+            "ev-0007"
+          ],
+          "note": "initial claim"
+        }
+      ]
+    },
+    {
+      "id": "cl-0009",
+      "statement": "Botulism toxin cannot be seen, smelled, or tasted and even a small taste can be deadly, so questionable home-canned food is never taste-tested; home-canned vegetables are the most common cause of botulism outbreaks in the United States",
+      "domain": "food-safety",
+      "scope": "USDA consumer home-kitchen guidance (not FDA Food Code retail numbers); checked 2026-12-14",
+      "status": "supported",
+      "created": "2026-12-14T21:52:19-05:00",
+      "status_date": "2026-12-14T21:52:19-05:00",
+      "temporal": "presently-true",
+      "evidence_ids": [
+        "ev-0007"
+      ],
+      "superseded_by": null,
+      "revisions": [
+        {
+          "at": "2026-12-14T21:52:19-05:00",
+          "by": "workshop",
+          "kind": "initial",
+          "epistemic_from": null,
+          "epistemic_to": "supported",
+          "temporal_from": null,
+          "temporal_to": "presently-true",
+          "on_evidence": [
+            "ev-0007"
+          ],
+          "note": "initial claim; CDC page updated 2024-04-25"
+        }
+      ]
+    }
+  ]
+}

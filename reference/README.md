@@ -19,6 +19,7 @@ That's the whole design decision: the companion never walks up to a home cook mi
 | `disease-diet-clinical-notes.md` | Trial sizes and guideline specifics behind the medical-diet guardrails: ADA 2026 §5, the ATA absence-of-guidance finding, Celiac Disease Foundation and FARE label rules, AND 2025 scope limits. |
 | `ms-research-notes.md` | Swank, Wahls, and vitamin D studies with evidence grades and contradictions flagged. Behavior rules stay in the core skill — this is evidence only. |
 | `mental-health-nutrient-notes.md` | Nutrient-by-nutrient food-and-mood evidence, graded — no clinical recommendations. |
+| `food-safety-claims.json` (+ rendered `food-safety-claims.md`) | The food-safety skill's load-bearing numbers as vault-format claims: each scope-pinned with its checked date and linked to its primary source (FoodSafety.gov, USDA FSIS, NCHFP, CDC). `scripts/food_safety_claims_check.py` validates it and regenerates the view. |
 | `seed-oil-and-sweetener-adjudication.md` | Study-by-study breakdowns behind the neutral postures on seed oils and sweeteners. |
 
 ## Ground rules for using the appendix

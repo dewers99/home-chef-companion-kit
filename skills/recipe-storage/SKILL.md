@@ -1,6 +1,6 @@
 # recipe-storage skill
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 **Description:** The companion saves and organizes YOUR recipes — no bundled cookbook, just your box.
 
 ---
@@ -26,7 +26,13 @@ Every saved recipe uses [recipe-card.template.md](../../templates/recipe-card.te
 - **source** — user-supplied / companion-developed.
 - **equipment** — Dutch oven, smoker, air fryer, stand mixer… whatever the recipe actually needs.
 
-Consistent cards + tags make retrieval work: by name ("find my keto cheesecake"), by tag ("what's tagged weeknight + keto?"), by diet ("show me my vegan soups"). Tags are the search index; keep them tidy.
+A filed poultry card carries its endpoint temperature as a matter of form — **165°F throughout, liver included** — in the card's Endpoint temp field and in the step where the cook checks it; timing alone ("halfway, +5, +5") is not a doneness instruction. The same form applies to any protein with a safe minimum: the endpoint rides on the card, not only in the companion's memory.
+
+Consistent cards + tags make retrieval work: by name ("find my keto cheesecake"), by tag ("what's tagged weeknight + keto?"), by diet ("show me my vegan soups"). Tags are the search index; keep them tidy. Where code can run,
+`scripts/recipe_index.py` derives a regenerable JSON index of titles
+and tags from the cards for mechanical retrieval — disposable, never
+hand-edited, never a second truth; the cards and the markdown index
+remain the front door.
 
 ## The Recipe Box reorganization
 
